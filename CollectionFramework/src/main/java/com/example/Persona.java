@@ -8,7 +8,7 @@ import lombok.Builder;
 public record Persona(String nombre,
 		String primerApellido, 
 		String segundoApellido, 
-		LocalDate fechaNacimineto,
+		LocalDate fechaNacimiento,
 		Genero genero) {
 	
 }
