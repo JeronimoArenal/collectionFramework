@@ -27,6 +27,10 @@ public class App {
         TraversingCollection.iteratorOneCondition(new ArrayList<>(listaDePersonas));	//Se la pasamos al método del iterador
         TraversingCollection.iteratorSeveralConditions(new ArrayList<>(listaDePersonas));
         TraversingCollection.eliminarMujeres(new ArrayList<>(listaDePersonas));
+        LambdaExercices.ejemploLambda(new ArrayList<>(listaDePersonas));
+        LambdaExercices.ejemploLambda1(LambdaExercices.listaInmutable);
+        LambdaExercices.ejemploLambdaCompareTo(new ArrayList<>(listaDePersonas));
+        
 
     }
 
@@ -125,6 +129,7 @@ public class App {
                 .segundoApellido("Villamizar")
                 .fechaNacimiento(LocalDate.of(1995, Month.APRIL, 15))
                 .genero(Genero.MASCULINO) // Asumiendo que Genero es un Enum
+                .salario(2300.45)
                 .build());
 
         personas.add(Persona.builder()
@@ -133,6 +138,7 @@ public class App {
                 .segundoApellido("Becerra")
                 .genero(Genero.FEMENINO)
                 .fechaNacimiento(LocalDate.of(2000, Month.OCTOBER, 10))
+                .salario(2456.78)
                 .build());
         
         personas.add(Persona.builder()
@@ -141,6 +147,7 @@ public class App {
                 .segundoApellido("González")
                 .fechaNacimiento(LocalDate.of(2005, Month.DECEMBER, 14))
                 .genero(Genero.FEMENINO)
+                .salario(1989.65)
                 .build());
         
         personas.add(Persona.builder()
@@ -149,6 +156,7 @@ public class App {
                 .segundoApellido("Gómez")
                 .fechaNacimiento(LocalDate.of(1989, Month.MAY, 22))
                 .genero(Genero.MASCULINO)
+                .salario(2567.89)
                 .build());
         
         // 3. Imprimir la lista
