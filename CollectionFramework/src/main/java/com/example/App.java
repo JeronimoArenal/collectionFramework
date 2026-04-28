@@ -24,12 +24,13 @@ public class App {
     	 * Para que cada método trabaje con su copia (clonamos) la lista y la pasamos como parámetro
     	 */
         List<Persona> listaDePersonas = listaMethodBuilder(); 
-        TraversingCollection.iteratorOneCondition(new ArrayList<>(listaDePersonas));	//Se la pasamos al método del iterador
-        TraversingCollection.iteratorSeveralConditions(new ArrayList<>(listaDePersonas));
-        TraversingCollection.eliminarMujeres(new ArrayList<>(listaDePersonas));
-        LambdaExercices.ejemploLambda(new ArrayList<>(listaDePersonas));
-        LambdaExercices.ejemploLambda1(LambdaExercices.listaInmutable);
+        //TraversingCollection.iteratorOneCondition(new ArrayList<>(listaDePersonas));	//Se la pasamos al método del iterador
+        //TraversingCollection.iteratorSeveralConditions(new ArrayList<>(listaDePersonas));
+        //TraversingCollection.eliminarMujeres(new ArrayList<>(listaDePersonas));
+        //LambdaExercices.ejemploLambda(new ArrayList<>(listaDePersonas));
+        //LambdaExercices.ejemploLambda1(LambdaExercices.listaInmutable);
         LambdaExercices.ejemploLambdaCompareTo(new ArrayList<>(listaDePersonas));
+        LambdaExercices.ordenarPorSalario(listaDePersonas);
         
 
     }
@@ -174,3 +175,29 @@ public class App {
     }   
     
 }
+
+/**
+ * Las operaciones de agregado implican convertir la colección en un flujo (stream) de elementos que al circular por una
+ * tubería imaginaria o pipeline se entiende una secuencia de métodos  de la clase Stream, es decir una secuencia
+ * de operaciones de agregado, es decir, métodos para obtener un resultado agrupado de elementos del flujo
+ *
+ * una tuberia o pipeline, tiene un origen  que puede ser un array, una colección un socket, un fichero, una consulta a DB, etc
+ * también la tubería tiene cero, una o muchas operaciones intermedias y UNA SOLA operación.
+ *
+ * Lo primero es utilizar el método stream(), que tambien podria ser parallelStream(), para convertir la colección en un flujo
+ * de elementos del mismo tipo de la colección
+ *
+ * A partir de tener un flujo de elementos entran a funcionar los métodos de la clase Stream, operaciones intermedias,
+ * como podría ser el método .filter para permitir  que sólamente circule el próximo nivel de la tubería las personas del
+ * género Mujer.
+ *
+ * Predicate es una interface funcional, es decir un tipo de interface que puede tener métodos por defecto, pero
+ * SOLAMENTE UN METODO ABSTRACTO. Un predicate es una condición que tiene que cumplir un elemento que circula por la
+ * pipeline(tubería)
+ *
+ *
+ * Clase Anonima
+ * Es una clase que no tiene nombre, por lo cual no se puede utilizar para instancia un objeto, es decir es una expresion
+ * de clase.
+ * Se puede utilizar para instanciar un objeto a partir de una interface o una clase abstracta.
+ */
