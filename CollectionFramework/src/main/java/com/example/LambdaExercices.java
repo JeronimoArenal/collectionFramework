@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 
 /**
@@ -41,18 +42,19 @@ public class LambdaExercices {
                 .mapToDouble(p -> p.salario())
                 .average()              //El método average devuelve Optional para proteger e codigo contra NullPointerexception
                                         //Es decir el metodo avisa que el resultado es opcional
-                .ifPresent(System.out::println);
+                //.ifPresent(System.out::println);
+                .ifPresent(avg -> System.out.println("\nFormula SIN var: \nsalario: " + avg));
 
         //Otra manera de extraerlo
         var optionalSalario = personas.stream()
-                .filter(p -> p.genero().equals(Genero.FEMENINO))
+                .filter(p -> p.genero().equals(Genero.MASCULINO))
                 .mapToDouble(p -> p.salario())
                 .average();
         double salarioMedio = 0.0;
         if(optionalSalario.isPresent()){
             salarioMedio = optionalSalario.getAsDouble();
         }
-        System.out.println(salarioMedio);
+        System.out.println("Formula CON var \nsalario: " + salarioMedio);
 
         /* Metodo por referencia.
         Si la expresion lambda lo único que hace es invocar al metodo que realiza el trabajo, es más eficiente pasar por referencia
@@ -63,41 +65,46 @@ public class LambdaExercices {
                 .filter(p -> p.genero().equals(Genero.FEMENINO))
                 .mapToDouble(Persona :: salario)
                 .average().orElse(0);
+        System.out.printf("Formula con var y referencia a método\nsalario: %.2f€%n", optionalSalario1);
     }
 
     /*
-    Hasta el momento hemos creado colecciones List en este caso asignando en memoria a través de un array con metodo add() que daría
-    como resultado una coleccion de tamaño fijo con List.of
+    Hasta el momento hemos creado colecciones List en este caso asignando en memoria a través de un array 
+    con metodo add() que daría como resultado una coleccion de tamaño fijo con List.of
      */
-
-    public static List<String> listaInmutable = List.of("Jerónimo", "Duglas", "Carolina");
-
+    
     /*
     Object Ordering
     https://docs.oracle.com/javase/tutorial/collections/interfaces/order.html
      */
 
+    public static List<String> listaInmutable = List.of("Jerónimo", "Duglas", "Carolina");
+    
     //Error porque listaInmutable no implementa la interface Comparable
  /*   public static void ejemploLambda1(List<String> nombres) {
         Collections.sort(nombres);
         nombres.forEach(System.out::println);
-    } */
-    public static void ejemploLambda1(List<String> nombres) {
-        // Creamos una copia local que SÍ se puede ordenar
-        List<String> copia = new ArrayList<>(nombres);
+    } 
+ */ 
+    //FUNCIONA (creamos una copia)
+    public static void ejemploSortListaOrdenada(List<String> nombres) {
+        List<String> copia = new ArrayList<>(nombres);  // Creamos una copia local que SÍ se puede ordenar
         Collections.sort(copia);
         copia.forEach(System.out::println);
     }
-
- /*   public static void ejemploLambdaCompareTo(List<Persona> personas) {
-        // Tienes que pasarle el Comparator sí o sí porque el record no es "Comparable" por sí solo
-        //Collections.sort(personas, Comparator.comparing(Persona::nombre));
-        //Al añadir ell compareTo en la clase ahora podemos hacer :
-        Collections.sort(personas);
-        personas.forEach(System.out::println);
+    
+    // FUNCIONA (metodo sorted)
+    public static List<String> ejemploSortedListaOrdenada() {
+    	List<String> resultado = listaInmutable.stream()
+                             .sorted()						//sorted crea una lista temporal
+                             .collect(Collectors.toList());	//Empaquetamos los datos en una nueva List
+        
+        System.out.println("Lista con .sorted(): " + resultado); //Imprimimos antes de devolver
+        
+        return resultado;
 
     }
-    */
+     
     
     /** Referencia a Métodos
      * Método de instancia de un objeto arbitrario:
@@ -117,76 +124,17 @@ public class LambdaExercices {
 
     /*
     Reglas para poder usar ::
-    Para que puedas sustituir una lambda por esta sintaxis de dos puntos, se deben cumplir
+    Para poder sustituir una lambda por esta sintaxis de dos puntos, se deben cumplir
 
     Unicidad: La lambda debe consistir en una sola instrucción que sea la llamada a un método.
-              Si hay cálculos, transformaciones extra o encadenamiento de métodos, la referencia no sirve.
+              Si hay cálculos, transformaciones extra o encadenamiento de métodos, 
+              la referencia no sirve.
 
     Simplicidad: La lambda solo debe llamar a un método y nada más.
-                 Si intentamos hacer algo como .map(p -> p.nombre().toUpperCase()), ya no puedes usar porque hay una operación extra (toUpperCase).
-    Correspondencia: Java debe ser capaz de entender que el objeto que fluye por el Stream es el "dueño" del método.
-     */
-
-    public static void ejemploLambdaCompareTo(List<Persona> personas) {
-        // Tienes que pasarle el Comparator sí o sí porque el record no es "Comparable" por sí solo
-        //Collections.sort(personas, Comparator.comparing(Persona::nombre));
-        //Al añadir el compareTo en la clase ahora podemos hacer :
-        Collections.sort(personas);
-        personas.forEach(System.out::println);
-        //personas.stream().forEach(persona -> System.out.println(persona));
-    }
-    
-
-    public static void ordenarPorNacimiento(List<Persona> lista) {
-        // 1. Creamos la copia local (por si nos pasan una lista inmutable como List.of)
-        List<Persona> copia = new ArrayList<>(lista);
-
-        // 2. Ordenamos usando una Lambda
-        // (p1, p2) -> ... es la forma de comparar dos personas
-        copia.sort((p1, p2) -> p1.fechaNacimiento().compareTo(p2.fechaNacimiento()));
-
-        // 3. Imprimimos el resultado
-        System.out.println("--- Lista ordenada por fecha de nacimiento ---");
-        copia.forEach(p -> System.out.println(p.nombre() + " nació el: " + p.fechaNacimiento()));
-    }
-
-    public static void ordenarPorNacimientoDirecto(List<Persona> personas) {
-        // Ordenamos la lista original directamente
-        personas.sort((p1, p2) -> p1.fechaNacimiento().compareTo(p2.fechaNacimiento()));
-        // Imprimimos para verificar
-        personas.forEach(p -> System.out.println(p.nombre() + " - " + p.fechaNacimiento()));
-    }
-    
-    /*
-     * Supongamos que el record persona va a ser utilizado en otra aplicacion donde no les interesa 
-     * el orden natural implementado, quieren ordenarlo de menor a mayor.
-     */
-
-    public static void ordenarPorSalario(List<Persona> personas) {
-        // Para orden ascendente:
-        //personas.sort(Comparator.comparingDouble(Persona::salario));
-    	//personas.sort((p1, p2) -> Double.compare(p2.salario(), p1.salario()));
-    	
-    	// Opción A: Usando reversed()
-    	//Collections.sort(personas, Comparator.comparingDouble(Persona::salario).reversed());
-    	// Opción B: Usando reverseOrder
-    	//Collections.sort(personas, Collections.reverseOrder(Comparator.comparingDouble(Persona::salario)));
-    	//(persona1, persona2) -> Double.valueOf(persona1.salario).compareTo(persona2.salario);
-        
-        // Para orden INVERSO (descendente):
-        //personas.sort(Comparator.comparingDouble(Persona::salario).reversed());
-    	// Orden inverso: p2 comparado con p1
-    	//Ascendente
-    	//personas.sort((p1, p2) -> Double.compare(p1.salario(), p2.salario()));
-    	//Collections.sort(personas, Comparator.comparingDouble(Persona::salario));
-
-        //personas.forEach(p -> System.out.println("Imprimimos el resultado utilizando metodos de la prpia interface Comparator" 
-        //+ p.nombre() + " - " + p.salario()));
-    	
-        personas.forEach(p -> System.out.println(p.nombre() + " - " + p.salario()));
-    }
-    
-    //Respetando el orden natural, ordenar la lista de persona por salario de mayor a menor.
-    
+                 Si intentamos hacer algo como .map(p -> p.nombre().toUpperCase()), 
+                 ya no se puede usar porque hay una operación extra (toUpperCase).
+    Correspondencia: Java debe ser capaz de entender que el objeto que fluye por el Stream 
+    			es el "dueño" del método.
+     */   
 
 }

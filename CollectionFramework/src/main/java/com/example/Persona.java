@@ -29,14 +29,14 @@ public record Persona (String nombre,
                           }
  */
 
- /*     @Override
+      @Override
       public int compareTo(Persona persona) {
             return Comparator.comparing(Persona::primerApellido)
                              .thenComparing(Persona::segundoApellido)
                              .thenComparing(Persona::nombre)
                              .compare(this, persona);
       }
- */
+ 
 /*    @Override
     public int compareTo(Persona p) {
     	
@@ -53,7 +53,7 @@ public record Persona (String nombre,
     }
  */   
     //El mismo método pero inverso con Natural Order
-	@Override
+/*	@Override
 	public int compareTo(Persona p) {
 	    // Invertimos el orden comparando el parámetro 'p' contra 'this'
 	    int cmpPrimerApellido = p.primerApellido().compareTo(this.primerApellido);
@@ -65,6 +65,6 @@ public record Persona (String nombre,
 
 	    return p.nombre().compareTo(this.nombre);
 	}
-       
+ */    
 
  }

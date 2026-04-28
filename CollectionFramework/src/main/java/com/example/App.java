@@ -4,7 +4,9 @@ import java.time.LocalDate;
 import java.time.Month;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * El Framework de Collections
@@ -24,14 +26,25 @@ public class App {
     	 * Para que cada método trabaje con su copia (clonamos) la lista y la pasamos como parámetro
     	 */
         List<Persona> listaDePersonas = listaMethodBuilder(); 
-        //TraversingCollection.iteratorOneCondition(new ArrayList<>(listaDePersonas));	//Se la pasamos al método del iterador
-        //TraversingCollection.iteratorSeveralConditions(new ArrayList<>(listaDePersonas));
-        //TraversingCollection.eliminarMujeres(new ArrayList<>(listaDePersonas));
-        //LambdaExercices.ejemploLambda(new ArrayList<>(listaDePersonas));
-        //LambdaExercices.ejemploLambda1(LambdaExercices.listaInmutable);
-        LambdaExercices.ejemploLambdaCompareTo(new ArrayList<>(listaDePersonas));
-        LambdaExercices.ordenarPorSalario(listaDePersonas);
+//        TraversingCollection.iteratorOneCondition(new ArrayList<>(listaDePersonas));	//Se la pasamos al método del iterador
+//        TraversingCollection.iteratorSeveralConditions(new ArrayList<>(listaDePersonas));
+//        TraversingCollection.eliminarMujeres(new ArrayList<>(listaDePersonas));
+//        LambdaExercices.ejemploLambda(new ArrayList<>(listaDePersonas));
+//        LambdaExercices.ejemploSortListaOrdenada(LambdaExercices.listaInmutable);
+//        LambdaExercices.ejemploSortedListaOrdenada();
+//        LambdaExercices.ordenarPorSalario(listaDePersonas);
+//        LambdaExercices.ordenarPersonas(new ArrayList<>(listaDePersonas));
+        //OrderingMethods.ordenarPorGeneroOrderYSalarioDesc(listaDePersonas);
+        //OrderingMethods.ordenarPorGeneroNaturalYSalarioDesc(listaDePersonas);
+        //OrderingMethods.salarioDescReversed(listaDePersonas);
+        OrderingMethods.nacimientoConCopia(listaDePersonas);
+
         
+        //MethodCompare.ejemploLambdaCompareTo(new ArrayList<>(listaDePersonas));
+        // Llamas al método usando el nombre de la otra clase
+        //List<String> lista = LambdaExercices.obtenerListaOrdenada();
+        //System.out.println("Nombres ordenados: " + lista);
+       
 
     }
 
@@ -83,7 +96,7 @@ public class App {
                 .segundoApellido("González")
                 .fechaNacimiento(LocalDate.of(2005, Month.DECEMBER, 14))
                 .genero(Genero.FEMENINO)
-                .build();
+                .build();        personas.sort(Comparator.comparingDouble(Persona::salario).reversed());
         
         var persona4 = Persona.builder()
                 .nombre("Jerónimo")
@@ -162,7 +175,7 @@ public class App {
         
         // 3. Imprimir la lista
         //.forEach
-        System.out.println("=== Listado inicial de Personas (.forEach) ===");
+  /*      System.out.println("=== Listado inicial de Personas (.forEach) ===");
         personas.forEach(p -> System.out.println(
         		p.nombre() + " " + 
         		p.primerApellido() + " " +
@@ -170,7 +183,7 @@ public class App {
         		p.fechaNacimiento()
         		)
         	);
-    
+    */
         return personas;
     }   
     
